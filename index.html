@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Patient Data Management System - Secure storage and retrieval of patient information">
+    <meta name="author" content="Senior Developer">
+    <title>Patient Data Management System</title>
+    
+    <!-- External Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Favicon (optional) -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏥</text></svg>">
+</head>
+<body>
+    <!-- Connection Status Indicator -->
+    <div id="statusIndicator" class="status-indicator status-online" role="status" aria-live="polite">
+        🟢 Database Connected
+    </div>
+
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1>Patient Data Management</h1>
+            <p>Secure patient information storage and retrieval system</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Patient Registration Section -->
+            <section class="section" aria-labelledby="registration-heading">
+                <h2 id="registration-heading">Register New Patient</h2>
+                <div id="addAlert" role="alert" aria-live="polite"></div>
+                
+                <form id="patientForm" novalidate>
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input 
+                            type="text" 
+                            id="fullName" 
+                            name="fullName" 
+                            required 
+                            aria-describedby="fullName-help"
+                            autocomplete="name"
+                        >
+                        <small id="fullName-help" class="form-help">Enter patient's full legal name</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Age *</label>
+                        <input 
+                            type="number" 
+                            id="age" 
+                            name="age" 
+                            min="1" 
+                            max="120" 
+                            required
+                            aria-describedby="age-help"
+                        >
+                        <small id="age-help" class="form-help">Age in years (1-120)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cancerType">Cancer Type *</label>
+                        <select id="cancerType" name="cancerType" required aria-describedby="cancer-help">
+                            <option value="">Select Cancer Type</option>
+                            <option value="Breast Cancer">Breast Cancer</option>
+                            <option value="Lung Cancer">Lung Cancer</option>
+                            <option value="Prostate Cancer">Prostate Cancer</option>
+                            <option value="Colorectal Cancer">Colorectal Cancer</option>
+                            <option value="Melanoma">Melanoma</option>
+                            <option value="Leukemia">Leukemia</option>
+                            <option value="Lymphoma">Lymphoma</option>
+                            <option value="Pancreatic Cancer">Pancreatic Cancer</option>
+                            <option value="Brain Cancer">Brain Cancer</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <small id="cancer-help" class="form-help">Primary cancer diagnosis</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dietRestrictions">Diet Restrictions</label>
+                        <textarea 
+                            id="dietRestrictions" 
+                            name="dietRestrictions"
+                            placeholder="e.g., Gluten-free, Low sodium, Diabetic diet..."
+                            aria-describedby="diet-help"
+                        ></textarea>
+                        <small id="diet-help" class="form-help">Any dietary restrictions or special dietary needs</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="extra">Additional Notes</label>
+                        <textarea 
+                            id="extra" 
+                            name="extra"
+                            placeholder="Any additional information, allergies, special instructions..."
+                            aria-describedby="extra-help"
+                        ></textarea>
+                        <small id="extra-help" class="form-help">Allergies, medications, special instructions, etc.</small>
+                    </div>
+
+                    <button type="submit" class="btn" id="submitBtn">
+                        <span class="btn-text">Register Patient</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Patient Search Section -->
+            <section class="section" aria-labelledby="search-heading">
+                <h2 id="search-heading">Search Patients</h2>
+                <div id="searchAlert" role="alert" aria-live="polite"></div>
+                
+                <div class="form-group">
+                    <label for="searchName">Patient Name</label>
+                    <input 
+                        type="text" 
+                        id="searchName" 
+                        placeholder="Enter full name or partial name..." 
+                        autocomplete="off"
+                        aria-describedby="search-help"
+                    >
+                    <small id="search-help" class="form-help">Search automatically as you type (minimum 2 characters)</small>
+                </div>
+
+                <button type="button" class="btn" id="searchBtn" aria-describedby="search-instructions">
+                    <span class="btn-text">Search</span>
+                </button>
+
+                <div class="loading" id="loadingIndicator" role="status" aria-live="polite">
+                    Searching patients...
+                </div>
+
+                <div class="search-results" id="searchResults" role="region" aria-label="Search Results"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Screen Reader Only Instructions -->
+    <div class="sr-only">
+        <div id="search-instructions">
+            Press Enter to search, or search will start automatically after typing 2 characters.
+            Use Tab to navigate through results.
+        </div>
+    </div>
+
+    <!-- External JavaScript -->
+    <script src="script.js"></script>
+
+    <!-- Optional: Service Worker for offline functionality -->
+    <script>
+        // Register service worker if available (for future offline support)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                // Note: service-worker.js would need to be created for offline functionality
+                console.log('🔧 Service Worker support detected (not implemented yet)');
+            });
+        }
+
+        // Optional: Check for updates and notify user
+        if ('applicationCache' in window) {
+            window.addEventListener('load', function() {
+                console.log('🔧 Application Cache support detected');
+            });
+        }
+    </script>
+</body>
+</html>
